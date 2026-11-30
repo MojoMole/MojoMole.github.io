@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Plan(s) Test</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1f1f1f; --mut: #5f6368; --acc: #1a57c2; --on: #fff; --line: #dadce0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131314; --fg: #e3e3e3; --mut: #a8abb0; --acc: #a8c7fa; --on: #062e6f; --line: #3c4043; } }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 30rem; margin: 12vh auto 0; padding: 0 1.25rem; }
+  h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 .5rem; }
+  p { margin: .5rem 0; color: var(--mut); }
+  a.btn { display: inline-block; margin: 1rem .5rem 0 0; padding: .7rem 1.2rem; border-radius: 999px; background: var(--acc); color: var(--on); text-decoration: none; font-weight: 600; }
+  a.btn.alt { background: transparent; color: var(--acc); border: 1px solid var(--line); }
+  code { font-size: .85em; word-break: break-all; }
+  .bad { color: var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">Opening Plan(s) Test…</h1>
+  <p id="what"></p>
+  <p><a class="btn" id="open" href="#">Open in Plan(s) Test</a><a class="btn alt" id="intent" href="#" hidden>Open (Android)</a></p>
+  <p id="help">If nothing happens, Plan(s) Test may not be installed on this device, or your browser asked first. Links like this open the <b>Windows</b> and <b>Android</b> apps.</p>
+</main>
+<script>
+// Passes a Plan(s) Test link on to the app. What follows the # never leaves this device:
+// browsers don't send it to the web server.
+(function () {
+  var SCHEME = 'plans-test', PKG = 'app.fourthyearplanner.test'
+  var rest = location.hash.replace(/^#\/?/, '')
+  var kinds = { event: 'an event', task: 'a task', habit: 'a habit', page: 'a page', playlist: 'a playlist', album: 'an album', artist: 'an artist', list: 'a task list', 'do': 'a shortcut' }
+  var m = /^([a-z]+)\/[^\s]+$/.exec(rest)
+  var open = document.getElementById('open'), intent = document.getElementById('intent')
+  if (!m || !kinds[m[1]]) {
+    document.getElementById('h').textContent = 'This isn’t a complete Plan(s) Test link'
+    document.getElementById('what').innerHTML = 'Links look like <code>' + location.origin + location.pathname + '#event/…</code>. Copy the link again from the app.'
+    open.hidden = true
+    document.getElementById('help').hidden = true
+    return
+  }
+  var app = SCHEME + '://' + rest
+  document.getElementById('what').textContent = 'This link opens ' + kinds[m[1]] + ' in Plan(s) Test.'
+  open.href = app
+  if (/Android/i.test(navigator.userAgent)) {
+    var i = rest.indexOf('?'), path = i < 0 ? rest : rest.slice(0, i), q = i < 0 ? '' : rest.slice(i)
+    intent.href = 'intent://' + path + q + '#Intent;scheme=' + SCHEME + ';package=' + PKG + ';end'
+    intent.hidden = false
+  }
+  // Try straight away (browsers that allow it switch to the app; others wait for a tap).
+  setTimeout(function () { location.href = app }, 60)
+})()
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {})
+</script>
+</body>
+</html>
