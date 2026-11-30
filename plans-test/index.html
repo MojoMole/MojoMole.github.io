@@ -31,7 +31,7 @@
 (function () {
   var SCHEME = 'plans-test', PKG = 'app.fourthyearplanner.test'
   var rest = location.hash.replace(/^#\/?/, '')
-  var kinds = { event: 'an event', task: 'a task', habit: 'a habit', page: 'a page', playlist: 'a playlist', album: 'an album', artist: 'an artist', list: 'a task list', 'do': 'a shortcut' }
+  var kinds = { event: 'an event', task: 'a task', habit: 'a habit', page: 'a page', playlist: 'a playlist', album: 'an album', artist: 'an artist', genre: 'a genre', folder: 'a music folder', list: 'a task list', 'do': 'a shortcut' }
   var m = /^([a-z]+)\/[^\s]+$/.exec(rest)
   var open = document.getElementById('open'), intent = document.getElementById('intent')
   if (!m || !kinds[m[1]]) {

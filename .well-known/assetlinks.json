@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": { "namespace": "android_app", "package_name": "app.fourthyearplanner", "sha256_cert_fingerprints": ["AD:0C:5E:16:B9:EE:EC:DE:5E:2F:0E:1B:C0:DF:BC:BC:4C:63:95:CB:2D:23:8D:AB:B3:95:5D:55:87:36:5C:5D"] }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": { "namespace": "android_app", "package_name": "app.fourthyearplanner.test", "sha256_cert_fingerprints": ["AD:0C:5E:16:B9:EE:EC:DE:5E:2F:0E:1B:C0:DF:BC:BC:4C:63:95:CB:2D:23:8D:AB:B3:95:5D:55:87:36:5C:5D"] }
+  }
+]
